@@ -5,7 +5,7 @@ metadata:
 spec:
   acme:
     server: https://acme-staging-v02.api.letsencrypt.org/directory
-    email: ${EMAIL}
+    email: kevin.setiadi@ti.ukdw.ac.id
     profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-staging
@@ -21,7 +21,7 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: ${EMAIL}
+    email: kevin.setiadi@ti.ukdw.ac.id
     profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-prod
