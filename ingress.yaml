@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  annotations:
+    cert-manager.io/issuer: ${ISSUER}
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - ${DOMAIN}
+      secretName: swarmapp-tls
+  rules:
+    - host: ${DOMAIN}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  number: 80
